@@ -1,0 +1,87 @@
+def decimal_to_binary(decimal_num):
+    """Converts a decimal number to its binary representation."""
+    return bin(decimal_num)[2:]
+
+
+def bitwise_and(num1, num2):
+    """Performs bitwise AND operation."""
+    return num1 & num2
+
+
+def bitwise_or(num1, num2):
+    """Performs bitwise OR operation."""
+    return num1 | num2
+
+
+def bitwise_xor(num1, num2):
+    """Performs bitwise XOR operation."""
+    return num1 ^ num2
+
+
+def bitwise_not(num):
+    """Performs bitwise NOT operation."""
+    return ~num & 0xFF
+
+
+def left_shift(num, shift_by):
+    """Performs left shift operation."""
+    return num << shift_by
+
+
+def right_shift(num, shift_by):
+    """Performs right shift operation."""
+    return num >> shift_by
+
+
+def main():
+    """Main function to run the bitwise operations program."""
+
+    operations = {
+        '1': ("AND", bitwise_and, 2),  # Name, function, num_args
+        '2': ("OR", bitwise_or, 2),
+        '3': ("XOR", bitwise_xor, 2),
+        '4': ("NOT", bitwise_not, 1),
+        '5': ("Left Shift", left_shift, 2),
+        '6': ("Right Shift", right_shift, 2)
+    }
+
+    while True:
+        print("\nBitwise Operations Menu:")
+        for key, (name, _, _) in operations.items():
+            print(f"{key}. {name}")
+        print("7. Exit")
+
+        choice = input("Enter your choice (1-7): ")
+
+        if choice == '7':
+            print("Exiting program.")
+            break
+
+        if choice in operations:
+            operation_name, operation_func, num_args = operations[choice]
+
+            try:
+                if num_args == 2:
+                    num1 = int(input("Enter the first number: "))
+                    num2 = int(input("Enter the second number: "))
+                    result = operation_func(num1, num2)
+                else:
+                    num = int(input("Enter a number: "))
+                    result = operation_func(num)
+
+                print(f"\n{operation_name} Result:")
+                print(f"Decimal: {result}")
+                print(f"Binary: {decimal_to_binary(result)}")
+
+            except ValueError:
+                print("Invalid input. Please enter integers only.")
+            except Exception as e:
+                print(f"An error occurred: {e}")
+
+        else:
+            print("Invalid choice. Please enter a number between 1 and 7.")
+
+
+if __name__== "_main_":
+    main()
+
